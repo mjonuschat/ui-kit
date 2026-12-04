@@ -29,6 +29,8 @@ pnpm add github:mjonuschat/ui-kit#v0.1.0
 
 Install the peer dependencies too: `react`, `react-dom`, `tailwindcss` (v4), `@base-ui/react`, `@tanstack/react-router`, `sonner`, `shadcn` and `tw-animate-css`. The `@fontsource-variable/geist` font is optional; `tokens.css` names `Geist Variable` first and falls back to `sans-serif`.
 
+If your app builds `NavEntry` icons (as the AppShell example below does), install `lucide-react` in the app too: pnpm does not let the app import the kit's own copy.
+
 `class-variance-authority`, `cn`, `lucide-react`, `react-day-picker` and `date-fns` are regular dependencies of the kit. `sonner` is a peer because the app calls `toast()` and must share the kit's instance. `shadcn` and `tw-animate-css` are peers because the app's stylesheet imports their CSS.
 
 ## Tailwind
