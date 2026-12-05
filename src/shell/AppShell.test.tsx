@@ -102,6 +102,7 @@ describe("the app shell", () => {
     const router = renderShell("/sessions", { nav: [], pageKey });
     const marker = await screen.findByTestId("marker");
     act(() => router.history.push("/results/abc"));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/results/abc"));
     expect(screen.getByTestId("marker")).toBe(marker);
     act(() => router.history.push("/run/belts"));
     expect(screen.getByTestId("marker")).not.toBe(marker);

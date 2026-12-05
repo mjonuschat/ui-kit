@@ -13,7 +13,7 @@ It ships TypeScript source, not a build. Your bundler compiles it, and Tailwind 
 | `shell` | `AppShell`, `ShellHeader`, `SidebarNav`, `MobileNav` and their types |
 | `tokens.css` | the colour, radius and status tokens, with light and dark values |
 | `theme`, `ThemeProvider`, `PreferencesMenu`, `noFlashScript` | theme mode state and the no-flash script |
-| `chartTheme`, `color`, `tone`, `axisTabs`, `resultsLayout` | chart colours and layout helpers |
+| `chartTheme`, `color`, `tone` | chart colours |
 | `Alert`, `CardLabel`, `Fields`, `PageHeader`, `Panel`, `StatusBadge` | small composed components |
 | `test/tokens`, `test/contrast` | helpers for your own tests: `loadTokens`, `resolve`, `readBrandFixture`, `contrast` |
 
@@ -89,6 +89,28 @@ it("index.html carries the kit's no-flash script", () => {
   expect(html).toContain(noFlashScript("my-app-theme"));
 });
 ```
+
+## Preferences menu
+
+`PreferencesMenu` always shows the theme group. An app adds its own radio groups with the `preferences` prop, rendered in order after the theme group:
+
+```tsx
+<PreferencesMenu
+  preferences={[
+    {
+      label: "Default profile",
+      value: profile,
+      options: [
+        { value: "balanced", label: "Balanced" },
+        { value: "fast", label: "Fast" },
+      ],
+      onChange: setProfile,
+    },
+  ]}
+/>
+```
+
+Labels must be unique within one menu.
 
 ## AppShell
 

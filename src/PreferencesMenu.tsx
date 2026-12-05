@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { EllipsisVerticalIcon, MonitorIcon, MoonIcon, SunIcon, type LucideIcon } from "lucide-react";
 
 import {
@@ -10,7 +11,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { parseLayout, RESULTS_LAYOUTS, type ResultsLayout, setResultsLayout, useResultsLayout } from "./resultsLayout";
 import { useTheme } from "./ThemeProvider";
 import { parseMode, THEME_MODES, type ThemeMode } from "./theme";
 
@@ -20,20 +20,15 @@ const themes: Record<ThemeMode, { label: string; icon: LucideIcon }> = {
   dark: { label: "Dark", icon: MoonIcon },
 };
 
-const layouts: Record<ResultsLayout, string> = {
-  tabs: "Tabs",
-  "side-by-side": "Side by side",
-};
-
-export interface DefaultProfilePreference {
+export interface RadioPreference {
+  label: string;
   value: string;
   options: readonly { value: string; label: string }[];
   onChange: (value: string) => void;
 }
 
-export function PreferencesMenu({ defaultProfile }: { defaultProfile?: DefaultProfilePreference }) {
+export function PreferencesMenu({ preferences = [] }: { preferences?: readonly RadioPreference[] }) {
   const { mode, setMode } = useTheme();
-  const layout = useResultsLayout();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -57,35 +52,21 @@ export function PreferencesMenu({ defaultProfile }: { defaultProfile?: DefaultPr
             })}
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Results layout</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={layout} onValueChange={(value) => setResultsLayout(parseLayout(value))}>
-            {RESULTS_LAYOUTS.map((l) => (
-              <DropdownMenuRadioItem key={l} value={l}>
-                {layouts[l]}
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-        {defaultProfile && (
-          <>
+        {preferences.map((preference) => (
+          <Fragment key={preference.label}>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Default profile</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                value={defaultProfile.value}
-                onValueChange={(value) => defaultProfile.onChange(value)}
-              >
-                {defaultProfile.options.map((option) => (
+              <DropdownMenuLabel>{preference.label}</DropdownMenuLabel>
+              <DropdownMenuRadioGroup value={preference.value} onValueChange={(value) => preference.onChange(value)}>
+                {preference.options.map((option) => (
                   <DropdownMenuRadioItem key={option.value} value={option.value}>
                     {option.label}
                   </DropdownMenuRadioItem>
                 ))}
               </DropdownMenuRadioGroup>
             </DropdownMenuGroup>
-          </>
-        )}
+          </Fragment>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );
