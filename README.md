@@ -166,3 +166,5 @@ Then change its imports to relative paths (the kit must not import through an `@
 ## Licence
 
 MIT OR Apache-2.0, at your option. See `LICENSE-MIT` and `LICENSE-APACHE`.
+
+The components in `src/ui/` and `src/hooks/use-mobile.ts` come from shadcn/ui (MIT); its notice is in `THIRD-PARTY-NOTICES.md` and must stay with any copy of those files.
